@@ -1,0 +1,103 @@
+{
+    "name": "varunacheck",
+    "version": "1.0.0",
+    "description": "AI-powered best practices suggestions for Python and Apex using T5 Transformer or API. Customizable prompts.",
+    "keywords": [
+        "python",
+        "apex",
+        "salesforce",
+        "best practices",
+        "ai",
+        "t5",
+        "codet5",
+        "code review"
+    ],
+    "homepage": "https://github.com/niteshbhat/varunacheck#readme",
+    "bugs": {
+        "url": "https://github.com/niteshbhat/varunacheck/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/niteshbhat/varunacheck.git"
+    },
+    "license": "MIT",
+    "author": "Nitesh bhat",
+    "type": "commonjs",
+    "main": "./out/extension.js",
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "vscode-test"
+    },
+    "dependencies": {
+        "@xenova/transformers": "^2.17.2"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.7",
+        "@types/node": "20.x",
+        "@types/vscode": "^1.80.0",
+        "@typescript-eslint/eslint-plugin": "^7.18.0",
+        "@typescript-eslint/parser": "^7.18.0",
+        "@vscode/test-cli": "^0.0.9",
+        "eslint": "^8.57.0",
+        "typescript": ">=4.7.4 <5.6.0"
+    },
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "displayName": "VarunaCheck",
+    "publisher": "NiteshBhat",
+    "icon": "icon.png",
+    "categories": [
+        "Linters",
+        "Programming Languages",
+        "Machine Learning"
+    ],
+    "activationEvents": [
+        "onLanguage:python",
+        "onLanguage:apex",
+        "workspaceContains:**/*.py",
+        "workspaceContains:**/*.cls",
+        "onDidSaveTextDocument"
+    ],
+    "contributes": {
+        "languages": [{
+                "id": "python"
+            },
+            {
+                "id": "apex"
+            }
+        ],
+        "configuration": {
+            "title": "VarunaCheck",
+            "properties": {
+                "varunacheck.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable or disable VarunaCheck suggestions."
+                },
+                "varunacheck.apiEndpoint": {
+                    "type": "string",
+                    "default": "",
+                    "description": "API endpoint for T5 model (e.g., https://api-inference.huggingface.co/models/Salesforce/codet5-small). Leave empty for local."
+                },
+                "varunacheck.apiKey": {
+                    "type": "string",
+                    "default": "",
+                    "description": "API key for the endpoint (e.g., Hugging Face token)."
+                },
+                "varunacheck.customGuidelines": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Custom best practices guidelines to append to the prompt (e.g., ['Use async for I/O', 'Avoid global variables'])."
+                }
+            }
+        }
+    }
+}
